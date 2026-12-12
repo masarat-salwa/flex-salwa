@@ -33,10 +33,12 @@ function sNode(id){id=String(id);let txt,ch=[],end=false,img=S.img;const a=S.a,b
  const path=(id=="0"?"البداية":id.length==1?"المفترق الثاني":"النهاية");
  shell('<div class="story"><div class="sframe"><img src="assets/art/'+img+'.jpg" alt=""><div class="bubble"><small>'+path+'</small><p>'+esc(txt)+'</p></div></div>'+(end?'<div class="moral"><h3>💡 العبرة</h3><p>'+esc(S.m)+'</p><p class="muted">ناقش مع الصف: هل كانت هذه النهاية الأفضل؟ ماذا لو اخترنا مسارًا آخر؟</p><div class="row"><button class="btn pri" data-a="go" data-v="0">↺ جرّب مسارًا آخر</button></div></div>':'<div class="choices"><p><b>اختر ماذا تفعل:</b></p>'+ch.map((c,k)=>'<button class="chb" data-a="go" data-v="'+c[0]+'">'+(k?"ب":"أ")+') '+esc(c[1])+'</button>').join("")+'</div>')+'</div>');}
 // Workshop
-function wStep(i){const st=S.st;const N=st.length+2;let body;
- if(i==0)body='<div class="wcov"><img src="assets/art/10-format-workshop.jpg" alt=""><h2>🛠 دورة مهارية: '+esc(S.t)+'</h2><p>'+esc(S.g)+'</p></div>';
- else if(i<=st.length)body='<div class="wslide"><div class="wn">'+i+'</div><h2>'+esc(st[i-1][0])+'</h2><p>'+esc(st[i-1][1])+'</p></div>';
- else body='<div class="wslide ex"><h2>✋ التمرين العملي (15 دقيقة)</h2><p>'+esc(S.ex)+'</p><p class="muted">استخدم مؤقّت الصف في الصفحة الرئيسية لضبط الوقت.</p></div>';
+function wStep(i){const st=S.st;const N=st.length+4;let body;const IMG="assets/art/"+S.img+".jpg";
+ if(i==0)body='<div class="wcov"><img src="'+IMG+'" alt=""><h2>🤖 دورة ذكاء اصطناعي: '+esc(S.t)+'</h2><p>'+esc(S.g)+'</p></div>';
+ else if(i<=st.length)body='<div class="wslide"><img class="sbn" src="'+IMG+'" alt=""><div class="wn">'+i+'</div><h2>'+esc(st[i-1][0])+'</h2><p>'+esc(st[i-1][1])+'</p></div>';
+ else if(i==st.length+1){const c=S.cmp;body='<div class="vcmp"><div class="wbanner"><img src="'+IMG+'" alt=""><span>'+esc(S.t)+'</span></div><h2>'+esc(c.h)+'</h2><div class="vhead"><b class="b1">'+esc(c.a)+'</b><i></i><b class="b2">'+esc(c.b)+'</b></div>'+c.r.map(function(r){return '<div class="vrow"><div class="vbad">❌ '+esc(r[0])+'</div><div class="varr">←</div><div class="vgood">✅ '+esc(r[1])+'</div></div>'}).join("")+'</div>';}
+ else if(i==st.length+2){body='<h2 class="glt">📖 شرح الجمل والمصطلحات</h2><div class="glgrid">'+S.gl.map(function(g){return '<div class="glc"><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p><p class="eg">'+esc(g[2])+'</p></div>'}).join("")+'</div>';}
+ else body='<div class="wslide ex"><h2>✋ التمرين العملي (15 دقيقة)</h2><p>'+esc(S.ex)+'</p><h3>💬 أسئلة للنقاش</h3><ul>'+(S.dq||[]).map(function(q){return "<li>"+esc(q)+"</li>"}).join("")+'</ul><p class="muted">استخدم مؤقّت الصف في الصفحة الرئيسية لضبط الوقت.</p></div>';
  shell(body+'<div class="wnav"><button class="btn" data-a="w" data-v="'+Math.max(0,i-1)+'" '+(i==0?"disabled":"")+'>→ السابق</button><span class="dots">'+Array.from({length:N},(_,k)=>'<i class="'+(k==i?"on":"")+'"></i>').join("")+'</span><button class="btn pri" data-a="w" data-v="'+Math.min(N-1,i+1)+'" '+(i==N-1?"disabled":"")+'>التالي ←</button></div>');}
 // DYK
 function dCard(i){state.i=i;state.score=state.score||0;if(i>=S.fs.length){shell('<div class="mend"><img src="assets/art/11-format-didyouknow.jpg" alt=""><h2>🌟 انتهت البطاقات!</h2><p>الآن تحدي «اصنع بطاقتك»: كل فريق يكتب معلومة مدهشة صحيحة ويختبر بها الصف.</p><button class="btn pri" data-a="dn" data-v="0">ابدأ من جديد</button></div>');return;}
