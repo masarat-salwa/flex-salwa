@@ -86,3 +86,5 @@ body.board{--bs:19px}body.board main{max-width:1500px}
 .wslide.ex ul{text-align:right;margin:6px 0;font-size:1.05em}.glt{text-align:center;color:#6D28D9;margin:0 0 10px}
 @media(max-width:700px){.glgrid{grid-template-columns:1fr}.vhead{display:none}.vrow{grid-template-columns:1fr}.varr{transform:rotate(-90deg);height:28px}.wslide.ex{padding:16px}}
 .glc p{font-size:1.12em}.glc h3{font-size:1.2em}
+
+@media (prefers-reduced-motion: reduce){.confetti i{display:none!important}html{scroll-behavior:auto!important}}
